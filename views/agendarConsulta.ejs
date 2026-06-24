@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Consulta</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 40px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+        }
+
+        .conteiner-formulario {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 450px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #50f2a4;
+            padding-bottom: 12px;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 20px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: #50f2a4;
+            outline: none;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            transition: background-color 0.2s;
+            font-family: inherit;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #27ae60;
+        }
+
+        .link-voltar {
+            display: block;
+            text-align: center;
+            color: #50f2a4;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 20px;
+            transition: color 0.2s;
+        }
+
+        .link-voltar:hover {
+            color: #50f2a4;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="conteiner-formulario">
+        <h1>Agendar Nova Consulta</h1>
+        
+        <form action="/consultas/salvar" method="POST">
+            <label>Nome do Paciente:</label>
+            <input type="text" name="nomePaciente" required>
+
+            <label>Nome do Médico:</label>
+            <input type="text" name="nomeMedico" required>
+
+            <label>Data da Consulta:</label>
+            <input type="date" name="dataConsulta" required>
+
+            <label>Hora da Consulta:</label>
+            <input type="time" name="horaConsulta" required>
+
+            <button type="submit">Agendar Consulta</button>
+        </form>
+        
+        <a href="/consultas" class="link-voltar">Ver Consultas Agendadas</a>
+    </div>
+
+</body>
+</html>

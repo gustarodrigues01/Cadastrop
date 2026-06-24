@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title><%= titulo %></title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 40px;
+            color: #333;
+        }
+
+        .conteiner-listagem {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #50f2a4;
+            padding-bottom: 12px;
+            font-size: 26px;
+        }
+
+        .btn-adicionar {
+            display: inline-block;
+            background-color: #50f2a4;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 25px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-adicionar:hover {
+            background-color: #50f2a4;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #555;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #fcfcfc;
+        }
+
+        .btn-cancelar {
+            display: inline-block;
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 5px 10px;
+            border: 1px solid #e74c3c;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn-cancelar:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .sem-dados {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="conteiner-listagem">
+        <h1>Consultas Agendadas</h1>
+        <a href="/consultas/novo" class="btn-adicionar">Agendar Nova Consulta</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Paciente</th>
+                    <th>Médico</th>
+                    <th>Data</th>
+                    <th>Hora</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (consultas.length === 0) { %>
+                    <tr>
+                        <td colspan="6" class="sem-dados">Nenhuma consulta agendada.</td>
+                    </tr>
+                <% } else { %>
+                    <% consultas.forEach(consulta => { %>
+                        <tr>
+                            <td><%= consulta.id %></td>
+                            <td><%= consulta.nomePaciente %></td>
+                            <td><%= consulta.nomeMedico %></td>
+                            <td><%= consulta.dataConsulta %></td>
+                            <td><%= consulta.horaConsulta %></td>
+                            <td>
+                                <a href="/consultas/cancelar/<%= consulta.id %>" class="btn-cancelar" onclick="return confirm('Deseja realmente cancelar esta consulta?')">Cancelar</a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
